@@ -1,0 +1,22 @@
+@keyframes jump {
+    0% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(-12px) scaleY(1.05);
+    }
+
+    50% {
+        transform: translateY(0) scaleY(0.98);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.animate-jump {
+    animation: jump 0.6s cubic-bezier(.2, .9, .3, 1) infinite;
+    transform-origin: center bottom;
+}

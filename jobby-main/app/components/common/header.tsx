@@ -1,0 +1,68 @@
+import React, { useState } from 'react'
+import jwtStore from '~/store/jwtStore';
+import Button from './button';
+
+const NAV_CONFIG = [
+    { href: "/", label: "Home" },
+    { href: "/jobs", label: "Jobs" }
+];
+
+function Header() {
+    const [menuOpen, setMenuOpen] = useState<boolean>(false);
+
+    const handleLogout = () => {
+        jwtStore.clearJwtToken();
+    };
+    
+    return (
+        <header>
+            <nav className="bg-white border-gray-200 px-4 lg:px-6 py-2.5 dark:bg-gray-800">
+                <div className="flex flex-wrap justify-between items-center mx-auto max-w-screen-2xl">
+                    <a href="/" className="flex items-center">
+                        <img src="/logo-img.png" className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
+                    </a>
+                    <div className="flex items-center lg:order-2">
+                        <Button className="bg-primary hover:bg-primary/80 text-white font-bold py-2 px-4 rounded" onClick={handleLogout}>
+                            Logout
+                        </Button>
+                        <button
+                            type="button"
+                            className="inline-flex items-center p-2 ml-1 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+                            aria-controls="mobile-menu-2"
+                            aria-expanded={menuOpen}
+                            onClick={() => setMenuOpen((open) => !open)}
+                        >
+                            <span className="sr-only">Open main menu</span>
+                            <svg className={`${menuOpen ? 'hidden' : 'block'} w-6 h-6`} fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" /></svg>
+                            <svg className={`${menuOpen ? 'block' : 'hidden'} w-6 h-6`} fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
+                        </button>
+                    </div>
+                    <div
+                        className={`${menuOpen ? 'flex' : 'hidden'} justify-between items-center w-full lg:flex lg:w-auto lg:order-1`}
+                        id="mobile-menu-2"
+                    >
+                        <ul className="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
+                            {
+                                NAV_CONFIG.map((navItem) => (
+                                    <NavItem key={navItem.href} href={navItem.href}>
+                                        {navItem.label}
+                                    </NavItem>
+                                ))
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+    )
+};
+
+const NavItem = ({ href = "#", children }: { href?: string, children: React.ReactNode }) => {
+    return (
+        <li>
+            <a href={href} className="block py-2 pr-4 pl-3 text-white rounded bg-primary-700 lg:bg-transparent lg:text-primary-700 lg:p-0 dark:text-white" aria-current="page">{children}</a>
+        </li>
+    )
+};
+
+export default Header
